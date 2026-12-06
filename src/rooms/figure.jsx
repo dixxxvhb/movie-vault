@@ -93,8 +93,11 @@ function geo() {
   // shirt collar: a pale wedge at the throat
   GEO.collar = new THREE.ConeGeometry(0.052, 0.13, 3).rotateX(Math.PI).scale(1.1, 1, 0.3)
   // a soldier's tin hat: a shallow dome on a wide flat brim
-  GEO.helmet = new THREE.SphereGeometry(0.13, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.42).scale(1, 0.7, 1.08)
-  GEO.helmetBrim = new THREE.CylinderGeometry(0.19, 0.19, 0.012, 20).scale(1, 1, 1.1)
+  // The dome is dropped by its own rim height so it sits ON the brim; before
+  // 2026-12-06 it floated 2 cm above it and read as a sun hat with a gap.
+  GEO.helmet = new THREE.SphereGeometry(0.13, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.42)
+    .translate(0, -0.13 * Math.cos(Math.PI * 0.42), 0).scale(1, 0.8, 1.08)
+  GEO.helmetBrim = new THREE.CylinderGeometry(0.165, 0.165, 0.012, 20).scale(1, 1, 1.1)
   // a habit's veil: falls from the crown to the shoulders; the white band
   // that frames the face
   GEO.veil = new THREE.CylinderGeometry(0.115, 0.2, 0.36, 18, 1, true, Math.PI * 0.18, Math.PI * 1.64).translate(0, -0.12, -0.02)

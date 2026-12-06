@@ -1994,80 +1994,22 @@ export const CONFIGS = {
     },
   },
   // ------------------------------------------------------------------ dunkirk
-  // The Mole: the long breakwater out into the Channel, the men queued down
-  // it facing the sea, a stretcher, a crate, and the little boats coming out
-  // of the haze (AdvanceGlow never arrives). The board at the end carries the
-  // film's three clocks; the verdict about the timelines blending is pinned
-  // to it.
+  // Bespoke (src/rooms/bespoke/dunkirk/), the second Two-Scene room
+  // (docs/films/dunkirk.md): the Arrival is the East Mole, the Room is the
+  // Moonstone 2 km further out. Spawn is the landward head of the Mole looking
+  // out to sea (zones.js SPOTS.arrival); camera.pos[1] is the walking eye.
+  // The template's place/props/info are gone with the template room, and
+  // place.shellParams.switch puts the house switch inside the Room: on the
+  // wheelhouse's aft bulkhead, facing forward (world x, z, ry; zones.js BOAT).
   dunkirk: {
     family: 'spectacle',
     grade: {
-      bg: '#7e8a8e', fogColor: '#7e8a8e', fogDensity: 0.03,
-      key: '#e4eaea', keyIntensity: 1.8, fill: '#5c686e', ambient: 0.42,
-      sat: -0.32, contrast: 0.08, grain: 0.06, vignette: 0.4, bloomIntensity: 0.14,
+      bg: '#dde3e2', fogColor: '#dde3e2', fogDensity: 0.009,
+      key: '#eef1ec', keyIntensity: 1.3, fill: '#5d7480', ambient: 0.36,
+      sat: -0.1, contrast: 0.06, grain: 0.05, vignette: 0.32, bloomIntensity: 0.1,
     },
-    camera: { pos: [0.5, 1.6, 6.4], look: [-0.2, 1.2, -6], fov: 50, far: 200 },
-    lights: {
-      key: { type: 'directional', pos: [-6, 9, 4], intensity: 0.9, color: '#e8eef0' },
-      bounce: [{ pos: [0, 1, 4], intensity: 0.5, distance: 14, color: '#6a767c', decay: 2 }],
-    },
-    place: {
-      shell: 'deck',
-      shellParams: { length: 16, width: 3.2, railing: true, fogWall: true, floorTint: '#5e5040', skyTop: '#8d989c', skyBottom: '#b9c2c2' },
-      props: [
-        // the sea on both sides, well below the boards
-        { type: 'waterPlane', pos: [0, -1.6, -8], size: [50, 40], color: '#3c4a50', bright: '#8fa4aa' },
-        // the queue down the Mole
-        { type: 'abstractFigure', rot: [0, 2.96, 0], pos: [-0.75, 0, 3.4], color: '#3e4234', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.02, 0], pos: [-0.7, 0, 2.2], color: '#3a3e30', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.08, 0], pos: [-0.8, 0, 1.0], color: '#3e4234', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.14, 0], pos: [-0.72, 0, -0.2], color: '#3a3e30', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.20, 0], pos: [-0.78, 0, -1.4], color: '#3e4234', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.26, 0], pos: [-0.7, 0, -2.6], color: '#3a3e30', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.32, 0], pos: [-0.76, 0, -3.8], color: '#3e4234', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', rot: [0, 3.38, 0], pos: [-0.74, 0, -5.0], color: '#3a3e30', pose: 'stand', hat: 'helmet', shirt: false },
-        { type: 'abstractFigure', pos: [1.2, 0, 2.9], rot: [0, -1.9, 0], color: '#3a3e30', pose: 'huddle', hat: 'helmet', shirt: false },
-        // the crates by the head of the Mole
-        { type: 'bevelBox', pos: [1.05, 0.25, 4.4], w: 0.6, h: 0.5, d: 0.5, color: '#5a5034', touch: { kind: 'nudge', amplitude: 0.05, foley: 'thunk' } },
-        { type: 'bevelBox', pos: [1.05, 0.72, 4.4], w: 0.5, h: 0.44, d: 0.42, color: '#4e4630' },
-        // lamp standards on the rail
-        { type: 'slab', pos: [1.5, 1.3, 1.8], size: [0.14, 2.6, 0.14], color: '#2a2c2c', metalness: 0.4 },
-        { type: 'slab', pos: [1.5, 1.3, -3.8], size: [0.14, 2.6, 0.14], color: '#2a2c2c', metalness: 0.4 },
-        // the stretcher
-        { type: 'table', pos: [0.95, 0, 0.6], w: 0.62, d: 1.9, h: 0.42, color: '#6a6450' },
-        // jerry cans
-        { type: 'bevelBox', pos: [1.0, 0.25, -2.2], w: 0.5, h: 0.5, d: 0.36, color: '#4a5236' },
-        // the board at the end of the Mole: the film's three clocks
-        { type: 'slab', pos: [0.3, 1.1, -7.48], size: [2.16, 2.2, 0.06], color: '#3a3226' },
-        { type: 'screenPanel', pos: [0.3, 1.55, -7.44], w: 2.0, h: 1.2, color: '#26302c', intensity: 0.55, draw: (ctx, W, H) => {
-          ctx.fillStyle = '#26302c'; ctx.fillRect(0, 0, W, H)
-          ctx.fillStyle = '#e8ece6'; ctx.font = 'bold 30px Georgia'
-          ;[['THE MOLE', 'ONE WEEK'], ['THE SEA', 'ONE DAY'], ['THE AIR', 'ONE HOUR']].forEach(([a, b], i) => {
-            ctx.fillText(a, 34, 46 + i * 44); ctx.fillText(b, W / 2 + 20, 46 + i * 44)
-          })
-        } },
-        // a little boat alongside, down at the waterline
-        { type: 'vehicleMass', kind: 'boat', pos: [3.6, -1.75, -3], rot: [0, 0.2, 0], color: '#d8d4c4', w: 1.6, h: 1.0, d: 4.2 },
-      ],
-      atmosphere: [],
-      systems: [
-        // the little boats, coming out of the haze, never arriving
-        { type: 'AdvanceGlow', prop: 'sphere', from: [5, -0.8, -36], axis: 'z', speed: 0.04, resetAt: 22, color: '#fff4dc', intensity: 0.4 },
-      ],
-    },
-    info: {
-      scorePos: [-1.15, 1.85, -7.4],
-      metaPos: [0.3, 0.6, -7.44],
-      fragments: [
-        { index: 0, of: 7, state: 'film', pos: [1.05, 0.72, 4.4], y: 0.946, dz: 0, tilt: FLAT },
-        { index: 1, of: 7, state: 'motel', pos: [1.5, 1.3, 1.8], dz: 0.082, y: 1.45 },
-        { index: 2, of: 7, state: 'film', pos: [0.95, 0, 0.6], dz: 0.35, y: 0.426, tilt: FLAT },
-        { index: 3, of: 7, state: 'motel', pos: [1.0, 0.25, -2.2], dz: 0, y: 0.506, tilt: FLAT },
-        { index: 4, of: 7, state: 'film', pos: [1.5, 1.3, -3.8], dz: 0.082, y: 1.45 },
-        { index: 5, of: 7, state: 'motel', pos: [0.3, 1.55, -7.44], dx: -0.5, dz: 0.012, y: 1.12 },
-        { index: 6, of: 7, state: 'film', pos: [0.3, 1.55, -7.44], dx: 0.5, dz: 0.012, y: 1.12 },
-      ],
-    },
+    camera: { pos: [0.45, 1.65, 9.6], look: [-3.2, 0.9, -40], fov: 55, far: 2600 },
+    place: { shell: 'open', shellParams: { switch: [0.05, -1999.57, Math.PI] } },
   },
 
   // ----------------------------------------------------------- gone-baby-gone

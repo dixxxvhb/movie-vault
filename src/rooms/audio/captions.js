@@ -25,7 +25,7 @@ export const CAPTIONS = {
   compliance: 'a fryer hissing next door, an open phone line humming, a click on the line now and then',
   darkknight: 'a steady low drone, broken by ticks that land at random',
   'disclosure-day': 'air conditioning, and a far PA murmur with no words in it',
-  dunkirk: 'surf, a pocket watch ticking too loud, a tone that keeps climbing and never arrives',
+  dunkirk: 'a pocket watch ticking, always; on the Mole wind, surf, gulls, guns thudding far off and a tone that keeps climbing; aboard the sea along the hull, the engine below, the hull creaking, a Spitfire now and then, all of it muffled in the saloon; at the wheel the tick quickens under a climbing tone, a cheer far off, then the engine stops, only wind, and slow chords',
   enemy: 'a queasy drone, two notes too close together',
   exmachina: 'a cold facility hum, a hard swell when the power cuts',
   'fight-club': 'a dirty low drone over a loose broken beat',

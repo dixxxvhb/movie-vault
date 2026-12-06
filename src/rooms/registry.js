@@ -48,6 +48,9 @@ const BESPOKE = {
   // code, so it ships as its own chunk and loads only when someone walks in.
   // FilmWorld wraps every room in <Suspense>, so this needs nothing else.
   'inglourious-basterds': lazy(() => import('./bespoke/basterds/Basterds.jsx')),
+  // Dunkirk, the second Two-Scene room (docs/films/dunkirk.md): the Mole and
+  // the Moonstone, one lazy chunk, so the Threshold never waits.
+  dunkirk: lazy(() => import('./bespoke/dunkirk/Dunkirk.jsx')),
 }
 
 // Wave B: "family" is a PRESET, not a component — the six families named in

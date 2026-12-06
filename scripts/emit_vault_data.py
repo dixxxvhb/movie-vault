@@ -583,7 +583,7 @@ for _lesson in LESSONS:
 #
 # faces[slug] is Familiar Faces: for each cast member of a face-using room, the
 # OTHER ledger and archive films they are in, with who they played there.
-CAST_ROOMS = {"inglourious-basterds"}
+CAST_ROOMS = {"inglourious-basterds", "dunkirk"}
 CAST_IN = load("cast.json") if os.path.exists(os.path.join(BASE, "data", "cast.json")) else {}
 CAST_DIR = os.path.join(OUT_DIR, "cast")
 HEADSHOT = "https://image.tmdb.org/t/p/w185"

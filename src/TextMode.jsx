@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { get as getSetting, subscribe as subscribeSettings } from './settings.js'
 import { plainPanel } from './plain.js'
 import * as LE_GAMAAR from './rooms/bespoke/basterds/content.js'
+import * as DUNKIRK from './rooms/bespoke/dunkirk/content.js'
 
 // ?text — the whole Vault as a document.
 //
@@ -60,7 +61,7 @@ const AXIS_NOTE =
 // things here in words: the chapters in order, then the cast with who played
 // them and what happens to them. Rooms opt in through ROOM_DOCS; the content
 // module is plain data, so this costs the ?text bundle a few KB and no 3D.
-const ROOM_DOCS = { 'inglourious-basterds': LE_GAMAAR }
+const ROOM_DOCS = { 'inglourious-basterds': LE_GAMAAR, dunkirk: DUNKIRK }
 
 function RoomDoc({ doc, cast }) {
   const actor = (id) => (cast || []).find((p) => p.id === id)?.name
@@ -69,7 +70,7 @@ function RoomDoc({ doc, cast }) {
       <summary style={{ cursor: 'pointer', color: '#D8B87A' }}>
         Inside the room: {doc.FILM.place}, {doc.FILM.when}
       </summary>
-      <h4 style={{ font: '600 1rem ui-serif, Georgia, serif', margin: '1rem 0 0.4rem' }}>The five chapters</h4>
+      <h4 style={{ font: '600 1rem ui-serif, Georgia, serif', margin: '1rem 0 0.4rem' }}>{doc.CHAPTERS_HEADING || 'The five chapters'}</h4>
       <ol style={{ paddingLeft: '1.2rem' }}>
         {doc.CHAPTERS.map((c) => (
           <li key={c.n} style={{ margin: '0 0 0.9rem' }}>
