@@ -20,8 +20,8 @@
   },
   "Munich": {
    "flat": [
-    "Amazon Prime Video",
-    "Amazon Prime Video with Ads"
+    "Peacock Premium",
+    "Peacock Premium Plus"
    ],
    "free": [],
    "rent": true
@@ -29,7 +29,7 @@
   "The Menu": {
    "flat": [
     "Netflix",
-    "Hulu",
+    "Disney Plus",
     "fuboTV",
     "YouTube TV",
     "FXNow",
@@ -39,16 +39,14 @@
    "rent": true
   },
   "Whiplash": {
-   "flat": [],
+   "flat": [
+    "Netflix"
+   ],
    "free": [],
    "rent": true
   },
   "Apollo 13": {
    "flat": [
-    "fuboTV",
-    "MGM+ Amazon Channel",
-    "Philo",
-    "MGM Plus Roku Premium Channel",
     "MGM Plus"
    ],
    "free": [],
@@ -56,31 +54,33 @@
   },
   "John Wick": {
    "flat": [
-    "Amazon Prime Video",
+    "Peacock Premium",
     "YouTube TV",
-    "Amazon Prime Video with Ads"
+    "Lionsgate+ Amazon Channel",
+    "Peacock Premium Plus"
    ],
-   "free": [],
+   "free": [
+    "Tubi TV"
+   ],
    "rent": true
   },
   "Prisoners": {
-   "flat": [],
+   "flat": [
+    "HBO Max Amazon Channel",
+    "HBO Max"
+   ],
    "free": [],
    "rent": true
   },
   "Jack Reacher": {
    "flat": [
-    "Amazon Prime Video",
     "fuboTV",
     "Paramount Plus Premium",
     "Paramount Plus Essential",
-    "Peacock Premium",
     "Paramount+ Amazon Channel",
     "YouTube TV",
     "Paramount+ Roku Premium Channel",
-    "Amazon Prime Video with Ads",
-    "Starz Apple TV channel",
-    "Peacock Premium Plus"
+    "Starz Apple TV channel"
    ],
    "free": [
     "Kanopy"
@@ -89,7 +89,6 @@
   },
   "Run Lola Run": {
    "flat": [
-    "Hulu",
     "Sundance Now",
     "Sony Pictures Core Amazon Channel"
    ],
@@ -100,12 +99,14 @@
   },
   "Atomic Blonde": {
    "flat": [
-    "Amazon Prime Video",
     "HBO Max Amazon Channel",
+    "Philo",
     "Cinemax Amazon Channel",
-    "HBO Max",
+    "Starz Amazon Channel",
+    "Starz",
     "Cinemax Apple TV channel",
-    "Amazon Prime Video with Ads"
+    "Starz Apple TV channel",
+    "Starz Roku Premium Channel"
    ],
    "free": [],
    "rent": true
@@ -138,7 +139,7 @@
   "The Vast of Night": {
    "flat": [],
    "free": [],
-   "rent": false
+   "rent": true
   },
   "Tinker Tailor Soldier Spy": {
    "flat": [],
@@ -147,14 +148,20 @@
   },
   "Sicario: Day of the Soldado": {
    "flat": [
-    "Starz Apple TV channel"
+    "Starz Apple TV channel",
+    "Sony Pictures Core Amazon Channel"
    ],
    "free": [],
    "rent": true
   },
   "Kingsman: The Secret Service": {
-   "flat": [],
-   "free": [],
+   "flat": [
+    "Disney Plus",
+    "Hulu"
+   ],
+   "free": [
+    "Fandango at Home Free"
+   ],
    "rent": true
   }
  },

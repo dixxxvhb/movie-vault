@@ -85,4 +85,10 @@ export const CAPTIONS = {
   triangle: 'a low sea drone, a rare gull-like chime, the same moment repeating',
   upgrade: 'a ventilator hush, a heart monitor blipping, a faint digital hum under it',
   valkyrie: 'a low brass drone, a small dry tick once a second',
+  'arlington-road': 'a quiet street through the glass, a far car passing, a low unease under it that does not move',
+  'out-of-sight': 'a low bar murmur, a glass set down on wood now and then, a lazy bass under it',
+  'strange-darling': 'an ice machine down the hall, a red sign buzzing through the glass, a low tone held a little too long',
+  'the-ides-of-march': 'air handling, a far phone ringing once down a dark corridor, two low notes that never resolve',
+  unabomber: 'wind in the pines, a stove settling, a single typewriter strike now and then with a long silence after',
+  'wind-river': 'wind leaning on the window, a space heater ticking as it cools, a thin low tone like cold in a pipe',
 }

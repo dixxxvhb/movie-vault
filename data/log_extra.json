@@ -228,7 +228,12 @@
   },
   "insomnia": {
    "key": "tense",
-   "vibes": [],
+   "vibes": [
+    "beautiful",
+    "moral-conundrum",
+    "nolan",
+    "alaska"
+   ],
    "rewatch": false
   },
   "maverick": {
@@ -449,6 +454,15 @@
    ],
    "rewatch": false
   },
+  "unabomber": {
+   "key": "tense",
+   "vibes": [
+    "true crime",
+    "crime",
+    "biopic"
+   ],
+   "rewatch": false
+  },
   "compliance": {
    "key": "tense",
    "vibes": [
@@ -524,6 +538,15 @@
     "mystery",
     "la",
     "surreal"
+   ],
+   "rewatch": false
+  },
+  "wind-river": {
+   "key": "tense",
+   "vibes": [
+    "crime",
+    "crime thriller",
+    "neo-western"
    ],
    "rewatch": false
   },
@@ -623,7 +646,11 @@
   },
   "gosford-park": {
    "key": "cozy",
-   "vibes": [],
+   "vibes": [
+    "delightful",
+    "maggie-smith",
+    "watch-again"
+   ],
    "rewatch": false
   },
   "nightcrawler": {
@@ -634,6 +661,16 @@
     "one-man-show",
     "neo-noir",
     "satire"
+   ],
+   "rewatch": false
+  },
+  "out-of-sight": {
+   "key": "fun",
+   "vibes": [
+    "crime",
+    "heist",
+    "romance",
+    "comedy"
    ],
    "rewatch": false
   },
@@ -667,6 +704,15 @@
     "ensemble",
     "fun",
     "true-story"
+   ],
+   "rewatch": false
+  },
+  "arlington-road": {
+   "key": "tense",
+   "vibes": [
+    "third-act-swerve",
+    "tense",
+    "tragic"
    ],
    "rewatch": false
   },
@@ -737,9 +783,23 @@
    ],
    "rewatch": false
   },
+  "strange-darling": {
+   "key": "tense",
+   "vibes": [
+    "twist",
+    "nonlinear",
+    "serial-killer",
+    "unhinged"
+   ],
+   "rewatch": false
+  },
   "the-whisper-man": {
    "key": "tense",
-   "vibes": [],
+   "vibes": [
+    "csi-episode-vibes",
+    "father-son",
+    "easy-to-follow"
+   ],
    "rewatch": false
   },
   "operation-finale": {
@@ -749,6 +809,14 @@
     "true-story",
     "procedural",
     "chamber-piece"
+   ],
+   "rewatch": false
+  },
+  "the-ides-of-march": {
+   "key": "tense",
+   "vibes": [
+    "political thriller",
+    "drama"
    ],
    "rewatch": false
   },

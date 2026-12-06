@@ -63,6 +63,12 @@ import { start as animals } from './animals.js'
 import { start as sacrifice } from './sacrifice.js'
 import { start as theWhisperMan } from './the-whisper-man.js'
 import { start as gosfordPark } from './gosford-park.js'
+import { start as windRiver } from './wind-river.js'
+import { start as unabomber } from './unabomber.js'
+import { start as theIdesOfMarch } from './the-ides-of-march.js'
+import { start as outOfSight } from './out-of-sight.js'
+import { start as strangeDarling } from './strange-darling.js'
+import { start as arlingtonRoad } from './arlington-road.js'
 
 export const TEMPLATE_RECIPES = {
   darkknight,
@@ -124,4 +130,10 @@ export const TEMPLATE_RECIPES = {
   sacrifice,
   'the-whisper-man': theWhisperMan,
   'gosford-park': gosfordPark,
+  'wind-river': windRiver,
+  unabomber,
+  'the-ides-of-march': theIdesOfMarch,
+  'out-of-sight': outOfSight,
+  'strange-darling': strangeDarling,
+  'arlington-road': arlingtonRoad,
 }

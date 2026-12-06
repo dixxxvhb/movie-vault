@@ -8,6 +8,26 @@ Source material: `docs/plans/2026-09-04-six-designs.md`
 
 ---
 
+## Wall pass Dec 5: six films, wall at 82 (2026-12-05)
+
+Same pass as Oct 31. Panels in `film_ledger_panels` from `film_log` and the night notes, his words verbatim (every quote checked by SQL against `hot_take` and `film_session_notes`). Nothing committed or pushed from the pass; the lead reviews and pushes, then writes the "published through" marker.
+
+| Film | Date | Link | Notes |
+|---|---|---|---|
+| Wind River | Nov 8 | already linked, 395834, Taylor Sheridan | panel from the Nov 8 note + hot take |
+| Unabomber | Nov 8 | linked by `film-enrich` `link`, 1492640 (2026, Janus Metz, Russell Crowe, Jacob Tremblay) | decided from his words: the Murray experiments, Netflix, 2026. Its `film_titles` row says `media_type` movie |
+| The Ides of March | Nov 8 | 10316, George Clooney, Ryan Gosling | |
+| Out of Sight | Nov 16 | 1389, Steven Soderbergh, George Clooney, Jennifer Lopez | envelope 8.6 was unsaved; panel says so |
+| Strange Darling | Dec 5 | 1029281, JT Mollner, Willa Fitzgerald, Kyle Gallner | |
+| Arlington Road | Dec 5 | 1073, Mark Pellington, Jeff Bridges, Tim Robbins | hot take only, no night note |
+
+- Template rooms for all six (`rooms: 82 / 82`): Cory's kitchen, the cabin, the war room, the hotel bar, the motel room, the living room across the street. Take scraps placed by hand (`of:` matches `splitTake`: 2, 4, 4, 2, 2, 2). Sound recipe and caption each. Staging is from memory of the films, not checked against stills.
+- vibe_tags written from his own words for Insomnia, The Whisper Man and Gosford Park.
+- The `link` action links every thin row, so Wake Up Dead Man (812583) and A Killer Story (332910, tv, documentary) got linked too; both are queue titles, nothing wall-side changed.
+- Night notes owed for Jul to Oct: none written. Most are covered by the next day's note (see the Sep 11 mailbox); Oct 12, 25 and 30 have no source, and Amadeus, Bullet Train, Triangle, The Matrix and Pressure have none from their own nights.
+
+---
+
 ## Rooms for the eleven Oct 8 to Oct 30 films (2026-10-31)
 
 Same shape as the Oct 10 pass: a template room in the film's own place, his take scraps placed by hand (`of:` = `splitTake` count for each take), a sound recipe each from `kit.js` only, a caption line each. Commit `66f3405`. `npm run data` now reads `rooms: 76 / 76`. Every room shot headless (swiftshader) at desk 1280x800 and phone 390x844, three rounds of framing fixes, zero console errors in all 22 final shots; a sound-on smoke run over all eleven came back clear. Data files, `vault-data.json` and the building layout untouched.

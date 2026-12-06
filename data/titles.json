@@ -524,6 +524,19 @@
    "George Roy Hill"
   ]
  },
+ "unabomber": {
+  "year": 2026,
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "poster": "/39aMkR8Y5vhCG9dTkjiqRl8AVqp.jpg",
+  "runtime": 101,
+  "director": [
+   "Janus Metz"
+  ]
+ },
  "compliance": {
   "year": 2012,
   "genres": [
@@ -611,6 +624,19 @@
   "runtime": 139,
   "director": [
    "David Robert Mitchell"
+  ]
+ },
+ "wind-river": {
+  "year": 2017,
+  "genres": [
+   "Crime",
+   "Mystery",
+   "Thriller"
+  ],
+  "poster": "/pySivdR845Hom4u4T2WNkJxe6Ad.jpg",
+  "runtime": 107,
+  "director": [
+   "Taylor Sheridan"
   ]
  },
  "baby-driver": {
@@ -738,6 +764,19 @@
    "Dan Gilroy"
   ]
  },
+ "out-of-sight": {
+  "year": 1998,
+  "genres": [
+   "Romance",
+   "Comedy",
+   "Crime"
+  ],
+  "poster": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg",
+  "runtime": 123,
+  "director": [
+   "Steven Soderbergh"
+  ]
+ },
  "terminator-2": {
   "year": 1991,
   "genres": [
@@ -774,6 +813,20 @@
   "runtime": 131,
   "director": [
    "Adam McKay"
+  ]
+ },
+ "arlington-road": {
+  "year": 1999,
+  "genres": [
+   "Crime",
+   "Drama",
+   "Thriller",
+   "Mystery"
+  ],
+  "poster": "/4yYHyZuyTTQaEZuHKS7561jXjtR.jpg",
+  "runtime": 117,
+  "director": [
+   "Mark Pellington"
   ]
  },
  "blackkklansman": {
@@ -853,6 +906,19 @@
    "Steven Spielberg"
   ]
  },
+ "strange-darling": {
+  "year": 2024,
+  "genres": [
+   "Crime",
+   "Thriller",
+   "Horror"
+  ],
+  "poster": "/kWNCRgt3ocv19bYO0sk7TRuZuFY.jpg",
+  "runtime": 97,
+  "director": [
+   "JT Mollner"
+  ]
+ },
  "the-whisper-man": {
   "year": 2026,
   "genres": [
@@ -877,6 +943,17 @@
   "runtime": 124,
   "director": [
    "Chris Weitz"
+  ]
+ },
+ "the-ides-of-march": {
+  "year": 2011,
+  "genres": [
+   "Drama"
+  ],
+  "poster": "/w8t4UnJnC24S9ygoaFgmMzRbErd.jpg",
+  "runtime": 101,
+  "director": [
+   "George Clooney"
   ]
  },
  "memories-of-murder": {

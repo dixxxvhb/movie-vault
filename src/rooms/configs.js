@@ -3349,6 +3349,346 @@ export const CONFIGS = {
       ],
     },
   },
+
+  // --------------------------------------------------------------- wind-river
+  // Cory's kitchen on the reservation, night: the table with a cold coffee
+  // and a chair pulled out, the space heater ticking, the window onto
+  // the white dark and the mountain line beyond it. Cory stands at the glass.
+  'wind-river': {
+    family: 'intimate-tension',
+    grade: {
+      bg: '#141c24', fogColor: '#141c24', fogDensity: 0.03,
+      key: '#e8eef4', keyIntensity: 1.8, fill: '#34485a', ambient: 0.26,
+      sat: -0.2, contrast: 0.1, grain: 0.06, vignette: 0.5, bloomIntensity: 0.22,
+    },
+    camera: { pos: [0.5, 1.55, 1.8], look: [-0.2, 1.0, -1.8], fov: 50 },
+    place: {
+      shell: 'box',
+      shellParams: {
+        w: 5, d: 4.6, h: 2.6, wallMat: 'plaster',
+        mat: { walls: 'plaster', floor: 'wood', ceiling: 'plaster', wallWear: 0.4, floorWear: 0.45 },
+        trim: { color: '#2e2a26' },
+      },
+      props: [
+        // the window: snow in the dark, the mountain line, one star of light
+        { type: 'screenPanel', pos: [0, 1.5, -2.28], w: 2.0, h: 1.2, color: '#ffffff', intensity: 0.9, draw: (ctx, W, H) => {
+          const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0a1018'); g.addColorStop(1, '#3a4c5c')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+          ctx.fillStyle = '#c8d8e4'; ctx.beginPath(); ctx.moveTo(0, H * 0.7)
+          ctx.lineTo(W * 0.2, H * 0.5); ctx.lineTo(W * 0.38, H * 0.62); ctx.lineTo(W * 0.62, H * 0.4); ctx.lineTo(W * 0.85, H * 0.58); ctx.lineTo(W, H * 0.5); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill()
+          let s = 11
+          const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
+          ctx.fillStyle = '#f4f8fc'
+          for (let i = 0; i < 90; i++) { ctx.globalAlpha = 0.3 + r() * 0.6; ctx.beginPath(); ctx.arc(r() * W, r() * H, 1 + r() * 2, 0, Math.PI * 2); ctx.fill() }
+          ctx.globalAlpha = 1; ctx.fillStyle = '#1a1a1a'; ctx.fillRect(W / 2 - 4, 0, 8, H); ctx.fillRect(0, 0, W, 8); ctx.fillRect(0, H - 8, W, 8)
+        } },
+        // the table, the empty chair, the one he sits in
+        { type: 'table', pos: [-0.6, 0, -1.4], w: 1.2, d: 0.8, color: '#6a5a46' },
+        { type: 'chairRow', pos: [-0.6, 0, -0.85], count: 1, color: '#4a3c2c', cushion: '#5a4a38' },
+        { type: 'chairRow', pos: [-0.6, 0, -1.95], count: 1, color: '#4a3c2c', cushion: '#5a4a38' },
+        // Cory at the glass, coat on
+        { type: 'abstractFigure', pos: [0.9, 0, -1.9], rot: [0, 0, 0], color: '#5a4a34', hair: '#3a2e20', legs: '#2c2c30', pose: 'stand' },
+        // the space heater, a low orange glow
+        { type: 'bevelBox', pos: [1.9, 0.25, -1.2], w: 0.4, h: 0.5, d: 0.25, color: '#3a3a3a' },
+        { type: 'lampPractical', pos: [1.9, 0.4, -1.0], color: '#ff8a3a', intensity: 0.5, distance: 3 },
+        { type: 'lampPractical', pos: [-0.6, 2.1, -1.4], color: '#ffe0b0', intensity: 0.35, distance: 4 },
+      ],
+      clutter: [
+        { type: 'cup', pos: [-0.4, 0.75, -1.3], color: '#e8e4d8' },
+        { type: 'bookStack', pos: [-0.9, 0.75, -1.5], count: 2, w: 0.3, d: 0.22, colors: ['#e8e2d0', '#cfc8b4'] },
+      ],
+      systems: [],
+    },
+    info: {
+      scorePos: [1.75, 1.9, -2.27],
+      metaPos: [-1.75, 1.9, -2.27],
+      fragments: [
+        { index: 0, of: 2, state: 'film', pos: [-0.6, 0, -1.4], dz: 0.3, y: 0.757, tilt: FLAT },
+        { index: 1, of: 2, state: 'film', pos: [0, 1.5, -2.28], dx: 0.5, dz: 0.012, y: 1.2 },
+      ],
+    },
+  },
+
+  // ----------------------------------------------------------------- unabomber
+  // The cabin: one room, a desk with a typewriter and a stack of pages, a
+  // bookcase floor to ceiling, a bunk, the stove, and a small window onto
+  // the pines. Nothing in it is there by accident.
+  unabomber: {
+    family: 'intimate-tension',
+    grade: {
+      bg: '#1a1612', fogColor: '#1a1612', fogDensity: 0.032,
+      key: '#f0d8a8', keyIntensity: 1.8, fill: '#3e3828', ambient: 0.24,
+      sat: -0.1, contrast: 0.1, grain: 0.07, vignette: 0.55, bloomIntensity: 0.18,
+    },
+    camera: { pos: [0.5, 1.55, 1.7], look: [-0.2, 1.0, -1.6], fov: 52 },
+    place: {
+      shell: 'box',
+      shellParams: {
+        w: 4.2, d: 4.2, h: 2.4, wallMat: 'wood',
+        mat: { walls: 'wood', floor: 'wood', ceiling: 'wood', wallWear: 0.6, floorWear: 0.6 },
+        trim: { color: '#2a2018' },
+      },
+      props: [
+        // the desk, the typewriter, the stack of pages, him in the chair
+        { type: 'table', pos: [-0.5, 0, -1.4], w: 1.4, d: 0.7, color: '#5a4630' },
+        { type: 'chairRow', pos: [-0.5, 0, -1.95], count: 1, color: '#3a2e22', cushion: '#4a3a2c' },
+        { type: 'abstractFigure', pos: [-0.5, 0, -1.92], color: '#4a4a3a', hair: '#2a2418', legs: '#2c2c30', pose: 'sit' },
+        { type: 'bevelBox', pos: [-0.7, 0.83, -1.4], w: 0.38, h: 0.14, d: 0.3, color: '#2e302e' },
+        { type: 'bookStack', pos: [-0.1, 0.75, -1.4], count: 5, w: 0.3, d: 0.22, colors: ['#e8e2d0', '#d8d0bc'] },
+        { type: 'lampPractical', pos: [-1.0, 1.0, -1.7], color: '#ffd890', intensity: 0.6, distance: 4 },
+        // the bookcase along the back wall, the bunk, the stove
+        { type: 'bevelBox', pos: [1.35, 1.0, -1.95], w: 1.1, h: 2.0, d: 0.3, color: '#4a3a28' },
+        { type: 'bed', pos: [1.5, 0, 0.4], rot: [0, -Math.PI / 2, 0], color: '#6a6252', frame: '#3a2e22' },
+        { type: 'bevelBox', pos: [-1.7, 0.4, -0.2], w: 0.5, h: 0.8, d: 0.5, color: '#2a2a2a', metalness: 0.4 },
+        // the window: pines against a dusk sky
+        { type: 'screenPanel', pos: [0.4, 1.5, -2.08], w: 0.9, h: 0.7, color: '#ffffff', intensity: 0.7, draw: (ctx, W, H) => {
+          const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a3a48'); g.addColorStop(1, '#8a8a78')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+          ctx.fillStyle = '#10180e'
+          for (let x = 0; x < W; x += 46) { const h = H * (0.45 + ((x * 7) % 5) * 0.08); ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + 23, H - h); ctx.lineTo(x + 46, H); ctx.fill() }
+          ctx.fillStyle = '#2a2018'; ctx.fillRect(W / 2 - 4, 0, 8, H); ctx.fillRect(0, 0, W, 8); ctx.fillRect(0, H - 8, W, 8)
+        } },
+      ],
+      clutter: [
+        { type: 'cup', pos: [-0.9, 0.75, -1.3], color: '#d8d0c0' },
+        { type: 'paperScatter', pos: [-0.5, 0.02, -0.7], count: 8, area: [1.4, 0.8], color: '#e0d8c0' },
+      ],
+      systems: [],
+    },
+    info: {
+      scorePos: [1.3, 1.95, -2.07],
+      metaPos: [-1.4, 1.95, -2.07],
+      fragments: [
+        { index: 0, of: 4, state: 'film', pos: [-0.5, 0, -1.4], dx: 0.15, dz: 0.28, y: 0.757, tilt: FLAT },
+        { index: 1, of: 4, state: 'motel', pos: [0.4, 1.5, -2.08], dx: 0.05, dz: 0.012, y: 1.2 },
+        { index: 2, of: 4, state: 'film', pos: [-1.7, 0.4, -0.2], dx: 0.262, y: 0.5, ry: Math.PI / 2 },
+        { index: 3, of: 4, state: 'film', pos: [1.35, 1.0, -1.95], dz: 0.162, y: 1.3 },
+      ],
+    },
+  },
+
+  // --------------------------------------------------------- the-ides-of-march
+  // The campaign war room after hours: the long table with its chairs pushed
+  // back, the VOTE banner on the wall behind, the podium at the end, the
+  // side cabinet with the coffee, two men in shirtsleeves at either end.
+  'the-ides-of-march': {
+    family: 'intimate-tension',
+    grade: {
+      bg: '#10141f', fogColor: '#10141f', fogDensity: 0.03,
+      key: '#f0e4cc', keyIntensity: 2.0, fill: '#2e3a58', ambient: 0.26,
+      sat: -0.08, contrast: 0.1, grain: 0.05, vignette: 0.5, bloomIntensity: 0.2,
+    },
+    camera: { pos: [0.5, 1.6, 2.0], look: [-0.1, 1.0, -1.8], fov: 50 },
+    place: {
+      shell: 'box',
+      shellParams: {
+        w: 5.4, d: 5, h: 2.7, wallMat: 'plaster',
+        mat: { walls: 'plaster', floor: 'carpet', ceiling: 'tile', wallWear: 0.3, floorWear: 0.4 },
+        trim: { color: '#242830' },
+      },
+      props: [
+        // the banner
+        { type: 'screenPanel', pos: [0, 1.7, -2.48], w: 2.4, h: 1.0, color: '#ffffff', intensity: 0.7, draw: (ctx, W, H) => {
+          ctx.fillStyle = '#16264a'; ctx.fillRect(0, 0, W, H)
+          ctx.fillStyle = '#b02a2a'; ctx.fillRect(0, H * 0.78, W, H * 0.12)
+          ctx.fillStyle = '#f2ecdc'; ctx.textAlign = 'center'; ctx.font = 'bold 150px Georgia'; ctx.fillText('VOTE', W / 2, H * 0.62)
+          ctx.fillStyle = '#f2ecdc'; ctx.fillRect(0, H * 0.9, W, H * 0.02)
+        } },
+        // the long table and its chairs
+        { type: 'table', pos: [0, 0, -1.3], w: 2.4, d: 0.9, color: '#5e4a34' },
+        { type: 'chairRow', pos: [0, 0, -2.0], count: 4, spacing: 0.6, color: '#2a2e38', cushion: '#3a3e4a' },
+        { type: 'abstractFigure', pos: [-1.5, 0, -1.3], rot: [0, Math.PI / 2, 0], color: '#2a3248', hair: '#2a1e14', legs: '#2c2c30', pose: 'stand' },
+        { type: 'abstractFigure', pos: [1.5, 0, -1.3], rot: [0, -Math.PI / 2, 0], color: '#3a3a3e', hair: '#8a8a86', legs: '#2c2c30', pose: 'stand' },
+        // the podium and the side cabinet
+        { type: 'podium', pos: [2.2, 0, -2.0], color: '#3a2a1e' },
+        { type: 'bevelBox', pos: [-2.2, 0.5, -2.1], w: 0.9, h: 1.0, d: 0.4, color: '#4a4036' },
+        { type: 'lampPractical', pos: [0, 2.3, -1.3], color: '#fff0d0', intensity: 0.45, distance: 5 },
+      ],
+      clutter: [
+        { type: 'cup', pos: [-0.6, 0.75, -1.2], color: '#f0ece0' },
+        { type: 'cup', pos: [0.7, 0.75, -1.45], color: '#f0ece0' },
+        { type: 'paperScatter', pos: [0, 0.755, -1.3], count: 10, area: [1.8, 0.6], color: '#e8e2d0' },
+      ],
+      systems: [],
+    },
+    info: {
+      scorePos: [1.9, 2.35, -2.47],
+      metaPos: [-1.9, 2.35, -2.47],
+      fragments: [
+        { index: 0, of: 4, state: 'film', pos: [0, 0, -1.3], dx: -0.3, dz: 0.3, y: 0.757, tilt: FLAT },
+        { index: 1, of: 4, state: 'motel', pos: [0, 1.7, -2.48], dx: -0.7, dz: 0.012, y: 1.45 },
+        { index: 2, of: 4, state: 'film', pos: [-2.2, 0.5, -2.1], dz: 0.212, y: 0.9 },
+        { index: 3, of: 4, state: 'film', pos: [0, 1.7, -2.48], dx: 0.8, dz: 0.012, y: 1.95 },
+      ],
+    },
+  },
+
+  // -------------------------------------------------------------- out-of-sight
+  // The hotel bar: the long counter and the lit shelf of bottles behind it,
+  // two people side by side on stools with their drinks, a window onto the
+  // street. Two sides of the law, close enough to touch.
+  'out-of-sight': {
+    family: 'intimate-tension',
+    grade: {
+      bg: '#1e1810', fogColor: '#1e1810', fogDensity: 0.03,
+      key: '#ffd8a0', keyIntensity: 2.0, fill: '#4a3a28', ambient: 0.26,
+      sat: 0.0, contrast: 0.08, grain: 0.05, vignette: 0.48, bloomIntensity: 0.28,
+    },
+    camera: { pos: [0.4, 1.55, 1.8], look: [-0.2, 1.0, -1.8], fov: 50 },
+    place: {
+      shell: 'box',
+      shellParams: {
+        w: 5, d: 4.6, h: 2.7, wallMat: 'wood',
+        mat: { walls: 'wood', floor: 'wood', ceiling: 'plaster', wallWear: 0.2, floorWear: 0.3 },
+        trim: { color: '#2a1a10' },
+      },
+      props: [
+        // the shelf of bottles behind the bar, lit
+        { type: 'barShelf', pos: [-0.3, 0.95, -2.2], w: 2.4, rows: 2, count: 10, color: '#3a2a1e', glint: '#e8b060' },
+        // the counter and two stools
+        { type: 'counter', pos: [-0.3, 0, -1.5], w: 3.0, d: 0.6, color: '#6a3a28' },
+        { type: 'bottleRow', pos: [-1.2, 0.96, -1.5], count: 3, color: '#4a3a1a' },
+        { type: 'chairRow', pos: [-0.6, 0, -0.8], count: 2, spacing: 0.7, color: '#4a2a20', cushion: '#6a3a2a' },
+        { type: 'abstractFigure', pos: [-0.6, 0, -0.85], rot: [0, 0, 0], color: '#2a2a36', hair: '#2a1a10', legs: '#2c2c30', pose: 'sit' },
+        { type: 'abstractFigure', pos: [0.1, 0, -0.85], rot: [0, 0, 0], color: '#6a2a34', hair: '#3a2210', legs: '#3a2a2a', pose: 'sit' },
+        // the street window
+        { type: 'screenPanel', pos: [1.8, 1.5, -2.28], w: 0.9, h: 1.1, color: '#ffffff', intensity: 0.7, draw: (ctx, W, H) => {
+          const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#10182a'); g.addColorStop(1, '#3a3a4a')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+          ctx.fillStyle = '#ffc870'
+          for (let i = 0; i < 14; i++) ctx.fillRect(20 + (i % 4) * 70, 30 + Math.floor(i / 4) * 80, 28, 34)
+          ctx.fillStyle = '#1a1a1a'; ctx.fillRect(W / 2 - 4, 0, 8, H); ctx.fillRect(0, 0, W, 8); ctx.fillRect(0, H - 8, W, 8)
+        } },
+        { type: 'lampPractical', pos: [-0.3, 2.2, -1.9], color: '#ffd090', intensity: 0.5, distance: 4 },
+      ],
+      clutter: [
+        { type: 'cup', pos: [-0.5, 0.96, -1.45], color: '#e8e0d0' },
+        { type: 'cup', pos: [0.1, 0.96, -1.5], color: '#e8e0d0' },
+      ],
+      systems: [],
+    },
+    info: {
+      scorePos: [1.75, 2.1, -2.27],
+      metaPos: [-1.75, 2.1, -2.27],
+      fragments: [
+        { index: 0, of: 2, state: 'film', pos: [-0.3, 0, -1.5], dx: 0.5, dz: 0.1, y: 0.957, tilt: FLAT },
+        { index: 1, of: 2, state: 'film', pos: [1.8, 1.5, -2.28], dz: 0.012, y: 1.3 },
+      ],
+    },
+  },
+
+  // ----------------------------------------------------------- strange-darling
+  // The motel room: the bed with its sheet pulled back, the nightstand and
+  // its lamp, a small table by the door, the window with a red sign burning
+  // outside it. One person on the edge of the bed, one by the door.
+  'strange-darling': {
+    family: 'intimate-tension',
+    grade: {
+      bg: '#180e12', fogColor: '#180e12', fogDensity: 0.032,
+      key: '#ffb8c0', keyIntensity: 1.7, fill: '#5a2030', ambient: 0.22,
+      sat: 0.05, contrast: 0.12, grain: 0.08, vignette: 0.58, bloomIntensity: 0.34,
+    },
+    camera: { pos: [0.5, 1.55, 1.8], look: [-0.2, 0.95, -1.7], fov: 50 },
+    place: {
+      shell: 'box',
+      shellParams: {
+        w: 4.4, d: 4.6, h: 2.5, wallMat: 'plaster',
+        mat: { walls: 'plaster', floor: 'carpet', ceiling: 'plaster', wallWear: 0.5, floorWear: 0.55 },
+        trim: { color: '#2e2024' },
+      },
+      props: [
+        // the bed, the nightstand, the lamp
+        { type: 'bed', pos: [-0.6, 0, -1.3], color: '#a89890', frame: '#3a2a2e' },
+        { type: 'bevelBox', pos: [0.4, 0.25, -1.9], w: 0.5, h: 0.5, d: 0.4, color: '#4a3a3a' },
+        { type: 'lampPractical', pos: [0.4, 0.8, -1.9], color: '#ffc8a0', intensity: 0.55, distance: 4 },
+        // the two of them
+        { type: 'abstractFigure', pos: [0.05, 0, -0.9], rot: [0, -1.2, 0], color: '#6a2a34', hair: '#3a2210', legs: '#3a2a3a', pose: 'sit' },
+        { type: 'abstractFigure', pos: [1.7, 0, -0.3], rot: [0, -1.8, 0], color: '#2e3038', hair: '#1a1410', legs: '#2c2c30', pose: 'stand' },
+        // the table by the door
+        { type: 'table', pos: [-1.7, 0, -0.3], w: 0.6, d: 0.6, color: '#5a4a46' },
+        // the window and the red sign
+        { type: 'screenPanel', pos: [1.0, 1.5, -2.28], w: 1.1, h: 0.9, color: '#ffffff', intensity: 1.1, draw: (ctx, W, H) => {
+          ctx.fillStyle = '#12060a'; ctx.fillRect(0, 0, W, H)
+          const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 4, W * 0.5, H * 0.45, W * 0.5)
+          g.addColorStop(0, 'rgba(255,40,70,0.95)'); g.addColorStop(1, 'rgba(255,40,70,0)')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+          ctx.fillStyle = '#ff2a4a'; ctx.textAlign = 'center'; ctx.font = 'bold 120px Georgia'; ctx.fillText('MOTEL', W / 2, H * 0.55)
+          ctx.fillStyle = '#1a1010'; ctx.fillRect(W / 2 - 4, 0, 8, H); ctx.fillRect(0, 0, W, 8); ctx.fillRect(0, H - 8, W, 8)
+        } },
+      ],
+      clutter: [
+        { type: 'cup', pos: [-1.7, 0.75, -0.25], color: '#d8d0c8' },
+        { type: 'bottleRow', pos: [0.4, 0.5, -1.85], count: 2, color: '#4a2a2a' },
+      ],
+      systems: [],
+    },
+    info: {
+      scorePos: [-0.9, 2.05, -2.27],
+      metaPos: [0.4, 2.05, -2.27],
+      fragments: [
+        { index: 0, of: 2, state: 'film', pos: [-1.7, 0, -0.3], dz: 0.05, y: 0.757, tilt: FLAT },
+        { index: 1, of: 2, state: 'film', pos: [1.0, 1.5, -2.28], dz: 0.012, y: 1.1 },
+      ],
+    },
+  },
+
+  // ------------------------------------------------------------- arlington-road
+  // The living room, dusk, looking across the street: the big front window
+  // with the house opposite lit in it, the table under the window with
+  // spread plans, a man standing at the glass with his back to the room.
+  'arlington-road': {
+    family: 'intimate-tension',
+    grade: {
+      bg: '#161a1a', fogColor: '#161a1a', fogDensity: 0.03,
+      key: '#e8e8d8', keyIntensity: 1.8, fill: '#3a4a44', ambient: 0.26,
+      sat: -0.12, contrast: 0.08, grain: 0.05, vignette: 0.48, bloomIntensity: 0.2,
+    },
+    camera: { pos: [0.5, 1.55, 1.9], look: [-0.1, 1.0, -1.8], fov: 50 },
+    place: {
+      shell: 'box',
+      shellParams: {
+        w: 5, d: 4.8, h: 2.6, wallMat: 'plaster',
+        mat: { walls: 'plaster', floor: 'wood', ceiling: 'plaster', wallWear: 0.2, floorWear: 0.3 },
+        trim: { color: '#2a2e2a' },
+      },
+      props: [
+        // the picture window: the street, the house across it, one lit room
+        { type: 'screenPanel', pos: [0, 1.5, -2.38], w: 2.6, h: 1.3, color: '#ffffff', intensity: 0.9, draw: (ctx, W, H) => {
+          const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a4a5a'); g.addColorStop(1, '#7a8a80')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+          ctx.fillStyle = '#2a3a2a'; ctx.fillRect(0, H * 0.78, W, H * 0.22)
+          ctx.fillStyle = '#1a1e1c'; ctx.fillRect(W * 0.55, H * 0.4, W * 0.34, H * 0.38)
+          ctx.beginPath(); ctx.moveTo(W * 0.52, H * 0.4); ctx.lineTo(W * 0.72, H * 0.22); ctx.lineTo(W * 0.92, H * 0.4); ctx.fill()
+          ctx.fillStyle = '#ffd890'; ctx.fillRect(W * 0.6, H * 0.5, W * 0.07, H * 0.12)
+          ctx.fillStyle = '#10100e'; ctx.fillRect(W / 2 - 4, 0, 8, H); ctx.fillRect(0, 0, W, 8); ctx.fillRect(0, H - 8, W, 8)
+        } },
+        // the table under it, the plans spread out
+        { type: 'table', pos: [-1.0, 0, -1.6], w: 1.3, d: 0.8, color: '#6a5a44' },
+        { type: 'screenPanel', pos: [-1.0, 0.758, -1.6], rot: [-Math.PI / 2, 0, 0.1], w: 0.9, h: 0.6, color: '#ffffff', intensity: 0.4, draw: (ctx, W, H) => {
+          ctx.fillStyle = '#e4e8e8'; ctx.fillRect(0, 0, W, H)
+          ctx.strokeStyle = '#2a4a7a'; ctx.lineWidth = 4
+          ctx.strokeRect(40, 40, W - 80, H - 80); ctx.strokeRect(W * 0.2, H * 0.25, W * 0.3, H * 0.5); ctx.strokeRect(W * 0.55, H * 0.25, W * 0.25, H * 0.3)
+        } },
+        // him at the glass; the couch behind
+        { type: 'abstractFigure', pos: [0.8, 0, -2.0], rot: [0, 0, 0], color: '#3a4a58', hair: '#2a1e14', legs: '#2c2c30', pose: 'stand' },
+        { type: 'bevelBox', pos: [1.5, 0.25, -0.4], w: 1.6, h: 0.5, d: 0.8, color: '#4a4a40' },
+        { type: 'bevelBox', pos: [1.5, 0.65, -0.05], w: 1.6, h: 0.5, d: 0.15, color: '#464638' },
+        { type: 'lampPractical', pos: [-2.0, 1.3, -1.4], color: '#ffe0b0', intensity: 0.5, distance: 4 },
+      ],
+      clutter: [
+        { type: 'cup', pos: [-0.5, 0.75, -1.5], color: '#e8e4d8' },
+      ],
+      systems: [],
+    },
+    info: {
+      scorePos: [1.9, 2.1, -2.37],
+      metaPos: [-1.9, 2.1, -2.37],
+      fragments: [
+        { index: 0, of: 2, state: 'film', pos: [-1.0, 0, -1.6], dx: 0.3, dz: 0.2, y: 0.757, tilt: FLAT },
+        { index: 1, of: 2, state: 'film', pos: [0, 1.5, -2.38], dx: -0.5, dz: 0.012, y: 1.2 },
+      ],
+    },
+  },
 }
 
 const CAMERA = { pos: [0, 1.55, 3.2], look: [0, 1.3, 0], fov: 50, far: undefined }
