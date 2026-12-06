@@ -8,6 +8,27 @@ Source material: `docs/plans/2026-09-04-six-designs.md`
 
 ---
 
+## Dunkirk, the second Two-Scene room (2026-12-06)
+
+Commit `e24546e`. Spec `docs/films/dunkirk.md`, brief `docs/plans/2026-12-06-dunkirk-room.md`. Built by a builder-opus agent in two phases; the lead reviewed every frame (r1 10 shots, r2 17 shots) against the stills and walked the production build headless.
+
+- Arrival: the East Mole. The Threshold: Bolton's binoculars (about 1.75 s). The Room: the Moonstone. The way back: the boarding ladder.
+- The eight slots: three clocks in the saloon, the log book of 11 cast cards, ten touchable objects, the Three Clocks game (nine moments, written into the sheet), the glide at the wheel, his words in seven places, a HouseNote, synthesised sound with captions.
+- Checks: `npm run build`, `node scripts/check_dunkirk.mjs` (flood-fill, reachability, text surfaces 12, strings only from content.js, his words verbatim, no dashes, the game deals nine and resets). Zero console errors in every shot and in the production walk.
+- Frame rate on the Neo (A18 Pro, ANGLE Metal, headless Chrome): DPR 1 at 60 in all three scenes, the same as Memento; DPR 2 about 19 to 20 (Memento about 24). No Vault room reaches 60 at DPR 2 on this machine.
+- Shared changes: `figure.jsx` helmet (the dome floated 2 cm above the brim in every helmeted figure, Maverick's deck crew too); new `kit/crowd.jsx` (baked instanced crowds) and `kit/mergeStatic.js` (merge static meshes per material); `TextMode.jsx` reads `CHAPTERS_HEADING`.
+
+### Open after this room
+
+- The sound was never listened to. It runs without errors; someone has to hear it, the glide above all.
+- `kit/crowd.jsx` and `kit/mergeStatic.js` deserve a read before a third room uses them.
+- `arrivalWanted()` in `kit/ArrivalCard.jsx` matches "arrival" anywhere in the query, so `?spot=arrival` plays the card. Dunkirk works round it.
+- Uncapped frame rate slides about 10% over the first minute in one page (Memento does not). Still above 60 at DPR 1. Cause unknown.
+- Small composition: the flare pistol hangs across the hands dial at the shelves spot; the chart binoculars rest on the log page corner; the port side deck is a dead end.
+- Next by the standard's rule (top down by score): Memento, the other 10.0.
+
+---
+
 ## Wall pass Dec 5: six films, wall at 82 (2026-12-05)
 
 Same pass as Oct 31. Panels in `film_ledger_panels` from `film_log` and the night notes, his words verbatim (every quote checked by SQL against `hot_take` and `film_session_notes`). Nothing committed or pushed from the pass; the lead reviews and pushes, then writes the "published through" marker.
