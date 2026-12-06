@@ -21,7 +21,7 @@ export const HAZARDS = {
   'the-big-short': ['the room cuts to green on a timer'],
   'inglourious-basterds': ['fire and flickering orange light, if you start it'],
   dunkirk: ['the deck rolls gently, a fraction of a degree'],
-  memento: ['a flickering tube light'],
+  memento: ['the picture drains to black and white, and the colour comes back slowly; no flashes'],
   enemy: ['a flicker now and then'],
   br2049: ['spray catching the light in quick bursts'],
   'baby-driver': ['brake lights flashing on the beat'],

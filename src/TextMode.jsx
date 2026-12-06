@@ -3,6 +3,7 @@ import { get as getSetting, subscribe as subscribeSettings } from './settings.js
 import { plainPanel } from './plain.js'
 import * as LE_GAMAAR from './rooms/bespoke/basterds/content.js'
 import * as DUNKIRK from './rooms/bespoke/dunkirk/content.js'
+import * as MEMENTO from './rooms/bespoke/memento/content.js'
 
 // ?text — the whole Vault as a document.
 //
@@ -61,7 +62,7 @@ const AXIS_NOTE =
 // things here in words: the chapters in order, then the cast with who played
 // them and what happens to them. Rooms opt in through ROOM_DOCS; the content
 // module is plain data, so this costs the ?text bundle a few KB and no 3D.
-const ROOM_DOCS = { 'inglourious-basterds': LE_GAMAAR, dunkirk: DUNKIRK }
+const ROOM_DOCS = { 'inglourious-basterds': LE_GAMAAR, dunkirk: DUNKIRK, memento: MEMENTO }
 
 function RoomDoc({ doc, cast }) {
   const actor = (id) => (cast || []).find((p) => p.id === id)?.name

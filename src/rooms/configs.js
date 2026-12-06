@@ -54,29 +54,21 @@ const FLAT = -Math.PI / 2
 
 export const CONFIGS = {
   // ---------------------------------------------------------------- memento
-  // "the motel room, backwards" — Discount Inn room: bed, dresser, wall of
-  // notes, mirror. Duplicates as the room's own split-personality doubling;
-  // ResetFlash as the reverse-timeline un-development. Score belongs mirrored
-  // over the sink — InfoSurfaces has no mirror-flip param yet, so the score
-  // plane is simply placed inside the mirror's reflection zone (adapted;
-  // flagged for the architect).
+  // The third Two-Scene room (docs/films/memento.md, src/rooms/bespoke/memento/):
+  // the lot outside the warehouse in full afternoon colour, and Leonard's
+  // motel room, black-and-white at rest. This grade is the lot's; the Room
+  // publishes its own over it through gradeBus (saturation -1, contrast up,
+  // colour coming back only with the event). The camera is the lot's spawn.
+  // The house switch is inside the Room, right of the motel door, facing in.
   memento: {
     family: 'mind-bender',
-    // grain/vignette/bloomIntensity: the Wave P1 baseline triplet, actively
-    // overridden per-frame by Memento.jsx's own split-grade lerp (warm room
-    // vs. silver corridor) — these three are just what shows before the
-    // first useFrame tick and the floor gradeBus falls back to.
-    grade: { key: '#c98a4a', fill: '#3a5560', sat: 0.05, grain: 0.06, vignette: 0.75, bloomIntensity: 0.24 },
-    // ARCHITECT FIX (arrival composition): the old aim stood near the +Z
-    // wall staring straight down -Z at the corridor door — at this room's
-    // depth that put the door (a 2m-wide near-black slab) at ~45% of the
-    // frame, with the bed and the whole note wall (on the far -X side
-    // wall, nearly edge-on to a forward-only look) off-frame or clipped.
-    // Pulled toward the +X corner and aimed diagonally across the room:
-    // bed + nightstand read left-of-center, the note wall's near columns
-    // catch the left edge, and the door still sits in frame but well off
-    // to the right rather than dead center — "in frame, not the frame."
-    camera: { pos: [1.35, 1.55, 1.95], look: [-1.1, 1.25, -0.75], fov: 52 },
+    grade: {
+      bg: '#f2ede3', fogColor: '#efe8da', fogDensity: 0.003,
+      key: '#fff2dc', keyIntensity: 3.6, fill: '#8f8676', ambient: 0.1,
+      sat: 0.06, contrast: 0.07, grain: 0.045, vignette: 0.36, bloomIntensity: 0.16,
+    },
+    camera: { pos: [-0.5, 1.62, 11.6], look: [-0.95, 2.05, 0], fov: 50, far: 2600 },
+    place: { shell: 'open', shellParams: { switch: [1.62, -996.805, Math.PI] } },
   },
 
   // ----------------------------------------------------------- the-departed

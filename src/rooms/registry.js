@@ -3,7 +3,6 @@ import { defaultConfigFor, CONFIGS } from './configs.js'
 import { PRESETS } from './presets.js'
 import Default from './families/Default.jsx'
 import GenericRoom from './GenericRoom.jsx'
-import Memento from './bespoke/Memento.jsx'
 import Departed from './bespoke/Departed.jsx'
 import BabyDriver from './bespoke/BabyDriver.jsx'
 import Sting from './bespoke/Sting.jsx'
@@ -28,7 +27,6 @@ import DisclosureDay from './bespoke/DisclosureDay.jsx'
 // grows past ~150KB gzip, switch these to per-room dynamic import() and note
 // it here.
 const BESPOKE = {
-  memento: Memento,
   'the-departed': Departed,
   'baby-driver': BabyDriver,
   'the-sting': Sting,
@@ -51,6 +49,9 @@ const BESPOKE = {
   // Dunkirk, the second Two-Scene room (docs/films/dunkirk.md): the Mole and
   // the Moonstone, one lazy chunk, so the Threshold never waits.
   dunkirk: lazy(() => import('./bespoke/dunkirk/Dunkirk.jsx')),
+  // Memento, the third (docs/films/memento.md): the warehouse lot and
+  // Leonard's motel room, one lazy chunk, so the Threshold never waits.
+  memento: lazy(() => import('./bespoke/memento/Memento.jsx')),
 }
 
 // Wave B: "family" is a PRESET, not a component — the six families named in

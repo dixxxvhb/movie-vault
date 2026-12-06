@@ -21,6 +21,9 @@ import { playOneShot } from '../audio/engine.js'
 //   kickerFont, titleFont, color, background   the film's own type and colours
 //   cue             a oneshot name played as a rattle under the black ('tick')
 //   hold            ms the card stays up
+//   decorate        optional (el, { card, kicker, title }) => cleanup: called once
+//                   the card is on the page, to add a film's own backdrop
+//                   inside it (Memento's Polaroid). Without it, nothing changes.
 
 export function arrivalWanted() {
   const q = window.location.search
@@ -36,7 +39,7 @@ export default function ArrivalCard({
   kicker, title, onDone, flashKey = 'arrival',
   kickerFont = "600 clamp(14px,1.6vw,20px)/1 'Josefin Sans',system-ui,sans-serif",
   titleFont = "italic 700 clamp(40px,7vw,104px)/1.02 'Bodoni Moda',Georgia,serif",
-  color = '#f4efe6', background = '#000', cue = 'tick', hold = 3400,
+  color = '#f4efe6', background = '#000', cue = 'tick', hold = 3400, decorate,
 }) {
   useEffect(() => {
     const el = document.createElement('div')
@@ -58,6 +61,7 @@ export default function ArrivalCard({
     card.appendChild(t)
     el.appendChild(card)
     document.body.appendChild(el)
+    const undecorate = decorate ? decorate(el, { card, kicker: card.children.length > 1 ? card.firstChild : null, title: t }) : null
 
     const timers = []
     const at = (ms, fn) => timers.push(setTimeout(fn, ms))
@@ -103,6 +107,7 @@ export default function ArrivalCard({
       cancelAnimationFrame(raf)
       timers.forEach(clearTimeout)
       window.removeEventListener('keydown', skip)
+      if (typeof undecorate === 'function') undecorate()
       el.remove()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

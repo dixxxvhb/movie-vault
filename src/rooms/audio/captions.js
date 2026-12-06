@@ -45,7 +45,7 @@ export const CAPTIONS = {
   malignant: 'a quiet uneasy drone; stay a while and it turns fast and cold',
   matrix: 'a thin high pad, ticks that never settle into a beat',
   maverick: 'wind rushing past, an afterburner swell now and then',
-  memento: 'a low drone, plucks at random, now and then a sound played backwards',
+  memento: 'a Polaroid camera whirring a print out; on the lot dry wind, cicadas, a far freeway, a cooling engine ticking, a sheet flapping in a high window, a fly, now and then a car going by; in the motel room the wall unit humming and rattling, traffic through the window, a low drone, now and then a swell played backwards, and now and then the phone ringing twice and stopping; lift the handset and the line hums; when the Polaroid develops, a cold chord turns warm, holds, falls away, and the phone rings once',
   'memories-of-murder': 'wind in the rice, a thin drone, a far chime',
   'minority-report': 'a cool shimmer, a gentle tick rolling toward you that never lands',
   moon: 'a base hum, a pluck that always answers itself',

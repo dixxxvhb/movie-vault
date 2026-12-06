@@ -146,7 +146,10 @@ export function motelGradeFor(grade) {
     // comes up to a room and a bright one settles down to the same room.
     ambient: Math.min(0.5, Math.max(0.34, (g.ambient ?? 0.1) * 1.7)),
     keyIntensity: Math.min(1.5, Math.max(1.05, (g.keyIntensity ?? 1) * 1.05)),
-    sat: -0.34,
+    // A room can keep its own saturation under the house lights by setting
+    // houseKeepSat in the grade it publishes (Memento: the Room stays
+    // black-and-white until its event). Every other room collapses as before.
+    sat: g.houseKeepSat ? (g.sat ?? 0) : -0.34,
     contrast: -0.16,
     grain: 0.035,
     vignette: 0.34,
