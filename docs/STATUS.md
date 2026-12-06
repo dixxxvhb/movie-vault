@@ -8,6 +8,26 @@ Source material: `docs/plans/2026-09-04-six-designs.md`
 
 ---
 
+## Memento, the third Two-Scene room (2026-12-06)
+
+Commit `f971a58`. Spec `docs/films/memento.md`, brief `docs/plans/2026-12-06-memento-room.md`. Replaces the old bespoke room (`bespoke/Memento.jsx`, a plaster box and corridor from before the standard), now deleted. Built by a builder-opus agent in two phases plus a fix round; the lead reviewed every frame (r1 10 shots, r2 22, r3 13) against 19 TMDB stills and walked the production build headless.
+
+- Arrival: the lot outside the abandoned warehouse, in colour (Teddy at his Chevrolet, the Jaguar XJ8 with its trunk up). The Threshold: walk into the doorway, a Polaroid border closes and the picture fades to white (about 1.9 s). The Room: Leonard's room at the Discount Inn, black-and-white at rest through the grade bus. The way back: the motel door.
+- The eight slots: two strands of objects (black-and-white forwards down the bed wall, colour backwards down the dresser wall) meeting at the table; 13 cast Polaroids on the bed; the phone with three Wikiquote lines, the Bible drawer, the camera; Story Order on the vanity (five of thirteen); the event, the Polaroid develops and the room comes into colour for about 25 s then drains back; his words in four places (two from `hot_take`, two from the wall panel's chat lines); the mirror line; the rate card HouseNote on the back of the door.
+- Facts checked against Wikipedia (plot, structure, development, filming, release, cast), Wikiquote and the stills. Nothing unconfirmed is on a surface (room numbers, his Polaroid captions, the trunk money, tattoo placements).
+- Checks: `npm run build`, `node scripts/check_memento.mjs` (flood-fill, both walk-ins, scenes share no floor, 11 text surfaces, strings only from content.js, his words verbatim, no dashes, the game deals five of thirteen in story order). Zero console errors in every shot and in the production walk.
+- Frame rate on the Neo (ANGLE Metal, headless Chrome): DPR 1 at 60 in both scenes; DPR 2 lot about 18 to 19, Room about 21 to 23 (Dunkirk 19 to 20).
+- Shared changes: `kit/ArrivalCard.jsx` gains an optional `decorate` slot (Basterds and Dunkirk unchanged); `houseLights.js` honours an opt-in `houseKeepSat` so a room can stay black-and-white under the house lights (every other room unchanged); `TextMode.jsx` reads Memento's content; `index.html` loads Permanent Marker and Courier Prime.
+
+### Open after this room
+
+- The sound was never listened to (headless has no audio). The phone ring, the line and the event's cold-to-warm chord most of all.
+- Leonard and Teddy are the kit's faceless mannequins; the Jaguar's open lid still reads flat from spawn; the hills are smooth shapes.
+- Kit gotcha found here: `Touchable` swaps a mesh's material for a clone on first hover, so any fade must drive `mesh.material`, not the material it was built with.
+- Next by the standard's rule (top down by score): the two 9.9s, Sicario and The Departed. Both already have older bespoke rooms, so each keeps its best interior and gains an Arrival, or is replaced outright as Memento was if the interior is below the bar.
+
+---
+
 ## Dunkirk, the second Two-Scene room (2026-12-06)
 
 Commit `e24546e`. Spec `docs/films/dunkirk.md`, brief `docs/plans/2026-12-06-dunkirk-room.md`. Built by a builder-opus agent in two phases; the lead reviewed every frame (r1 10 shots, r2 17 shots) against the stills and walked the production build headless.
@@ -25,7 +45,7 @@ Commit `e24546e`. Spec `docs/films/dunkirk.md`, brief `docs/plans/2026-12-06-dun
 - `arrivalWanted()` in `kit/ArrivalCard.jsx` matches "arrival" anywhere in the query, so `?spot=arrival` plays the card. Dunkirk works round it.
 - Uncapped frame rate slides about 10% over the first minute in one page (Memento does not). Still above 60 at DPR 1. Cause unknown.
 - Small composition: the flare pistol hangs across the hands dial at the shelves spot; the chart binoculars rest on the log page corner; the port side deck is a dead end.
-- Next by the standard's rule (top down by score): Memento, the other 10.0.
+- ~~Next by the standard's rule (top down by score): Memento, the other 10.0.~~ Done 2026-12-06, see above.
 
 ---
 
